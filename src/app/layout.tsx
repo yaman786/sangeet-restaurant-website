@@ -11,9 +11,39 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const karla = Karla({ subsets: ["latin"], variable: "--font-karla" });
 
+const SITE_URL = "https://www.sangeet.hk";
+
 export const metadata: Metadata = {
-  title: "Sangeet Restaurant",
-  description: "Authentic South Asian Cuisine",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Sangeet Restaurant | South Asian & Nepali Fine Dining in Wan Chai, Hong Kong",
+    template: "%s",
+  },
+  description:
+    "Authentic South Asian & Nepali fine dining at 17 Fenwick Street, Wan Chai, Hong Kong. Tandoori grills, slow-cooked regional curries, Himalayan specialties, and craft cocktails.",
+  openGraph: {
+    type: "website",
+    locale: "en_HK",
+    siteName: "Sangeet Restaurant",
+    images: [
+      {
+        url: "/images/hero-interior.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sangeet Restaurant Interior in Wan Chai, Hong Kong",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 const LoadingFallback = () => (
@@ -25,8 +55,10 @@ const LoadingFallback = () => (
 const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
+  "@id": `${SITE_URL}/#restaurant`,
   "name": "Sangeet Restaurant",
-  "image": "/images/hero-interior.jpg",
+  "url": SITE_URL,
+  "image": `${SITE_URL}/images/hero-interior.jpg`,
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "17 Fenwick Street",
@@ -34,11 +66,17 @@ const restaurantJsonLd = {
     "addressRegion": "Hong Kong Island",
     "addressCountry": "HK"
   },
-  "telephone": "+85223456789",
+  "telephone": "+852 26568820",
+  "email": "info@sangeet.hk",
+  "menu": `${SITE_URL}/menu`,
   "servesCuisine": ["South Asian", "Indian", "Nepali", "Tandoori"],
   "priceRange": "HK$$",
-  "acceptsReservations": "True",
-  "currenciesAccepted": "HKD"
+  "acceptsReservations": `${SITE_URL}/reservations`,
+  "currenciesAccepted": "HKD",
+  "sameAs": [
+    "https://www.facebook.com/sangeetrestaurant",
+    "https://www.instagram.com/sangeet_wanchai/"
+  ]
 };
 
 export default function RootLayout({
